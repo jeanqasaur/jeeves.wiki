@@ -60,4 +60,4 @@ The ```@jeeves``` macro rewrites functions to use the Jeeves versions of conditi
 
 ## Larger Programs
 
-You may look at our gallery to see how we use Jeeves for larger programs. The ```@jeeves``` macro also works for classes.
+You may look at our [gallery](https://github.com/jeanqasaur/jeeves/tree/master/test/gallery) to see how we use Jeeves for larger programs. The ```@jeeves``` macro also works for classes.
