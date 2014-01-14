@@ -1,0 +1,1 @@
+In addition to information flow policies for confidentiality, Jeeves supports _write policies_ protecting mutable values. More on this to come.
