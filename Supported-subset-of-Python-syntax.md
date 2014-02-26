@@ -14,10 +14,8 @@ module Python version "$Revision$"
 	      | Assign(expr* targets, expr value)
 	      | AugAssign(expr target, operator op, expr value)
 
-	      -- not sure if bool is allowed, can always use int
  	      | Print(expr? dest, expr* values, bool nl)
 
-	      -- use 'orelse' because else is a keyword in target languages
 	      | For(expr target, expr iter, stmt* body, stmt* orelse)
 	      | If(expr test, stmt* body, stmt* orelse)
 
@@ -51,7 +49,6 @@ module Python version "$Revision$"
 
 	expr_context = Load | Store | Del | AugLoad | AugStore | Param
 
-        -- Only support lower for now.
 	slice = Index(expr value) 
 
 	boolop = And | Or 
