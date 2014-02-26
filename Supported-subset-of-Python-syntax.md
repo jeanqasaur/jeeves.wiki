@@ -2,7 +2,7 @@ This is the subset of the Python abstract syntax that we support. For reference,
 
 ```
 
-module Python version "$Revision$"
+module Python
 {
 	mod = Module(stmt* body)
 
