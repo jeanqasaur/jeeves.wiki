@@ -1,5 +1,7 @@
 The Jeeves language is embedded in Python, which means that we have developed Jeeves as a Python library. We've done this by creating special objects corresponding to faceted values and overloading Python operators to handle computations on these objects. Since Python doesn't allow overloading of everything, we have implemented an ```@jeeves``` macro that rewrites classes and functions to use the appropriate Jeeves library functions.
 
+For further reference, check out the [Jeeves API documentation](http://projects.csail.mit.edu/jeeves/doc/jeeveslib.html).
+
 ## Importing.
 
 To access functions to create labels, sensitive values, and policies, you must import the Jeeves library.
