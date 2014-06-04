@@ -5,9 +5,9 @@ Jelf is a web framework that extends the Jeeves execution model across the appli
 To use Jelf, you will need these dependencies. While `macropy` is required to run Jeeves at all, the other two are specific to Jelf.
 
 ```
-pip install macropy`
-pip install django`
-pip install Jinja2`
+pip install macropy
+pip install django
+pip install Jinja2
 ```
 
 Note that Jelf should be considered *completely experimental* at this point. You can find a skeleton in `demo/jelf-skeleton`.
