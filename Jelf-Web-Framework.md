@@ -10,7 +10,7 @@ pip install django
 pip install Jinja2
 ```
 
-Note that Jelf should be considered *completely experimental* at this point. You can find a skeleton in `demo/jelf-skeleton`.
+Note that Jelf should be considered *completely experimental* at this point. You can find a skeleton in `demo/jelf-skeleton/`.
 
 ## Jelf Models
 
