@@ -38,7 +38,8 @@ class UserProfile(Model):
     @label_for('email')
     @jeeves
     def jeeves_restrict_userprofilelabel(user, ctxt):
-        return user == ctxt or (ctxt != None and ctxt.level == 'chair')```
+        return user == ctxt or (ctxt != None and ctxt.level == 'chair')
+```
 
 ## Jelf Application Code and Views
 
