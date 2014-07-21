@@ -17,7 +17,7 @@ Note that Jelf should be considered *completely experimental* at this point. You
 You can make a model in `jelf/models.py` and declare policies like this:
 
 ```python
-class UserProfile(Model):
+class UserProfile(JeevesModel):
     username = CharField(max_length=1024)
     email = CharField(max_length=1024)
 
@@ -42,7 +42,33 @@ class UserProfile(Model):
     def jeeves_restrict_userprofilelabel(user, ctxt):
         return user == ctxt or (ctxt != None and ctxt.level == 'chair')
 ```
+Remember to subclass all models from the JeevesModel class. Even better is:
+```python
+from jeevesdb.JeevesModel import JeevesModel as Model
+``` 
+so you never accidentally use the old Django Model class.
 
+### Composition
+
+When objects compose others, there can be two ways to implement policies: putting the policy on the container object, or the contained object. These two possible implementations might seem to have the same executions at some times. The decision on which to choose should be selected based on what the sense of the policies are:
+
+1. If a company has-a CEO, who has-an SSN, then the policy protecting the SSN should be on the CEO (e.g. 1 level up), as the CEO wants to protect their privacy, not the company.
+
+2. If a company has-a customer who has-a first name, then the policy protecting the first name should be on the company (e.g. 2 levels up), as the company (may) want to protect the name of their customers. A customer only cares about the access to their name when their data is connected to a company purchase, and so the policy should be at that level.
+
+ In this case, remember that the jeeves_get_private_* method must save the public value to the database before returning. (The returned object will create a faceted value of the containing object with a reference to the new contained object, and this reference can only be created if the object to refer to already exists.)
+
+While this does not cover all object systems, it should be a guide as to how to think about implementing policies.
 ## Jelf Application Code and Views
 
-Application code goes in `jelf/views.py`. See the comments and examples in the skeleton.
+Application code goes in `jelf/views.py`.
+
+Remember to wrap your view in the request_wrapper, and to have your view return a tuple<template, templateData>. The request_wrapper figures out which values to display based on your policies. It seems that eventually, this will be built into the codeset, and request_wrapper will not be needed.
+
+In a view, exceptions cannot be raised from from within a facet. ```if x==None: raise Http404``` will not work, if x is a faceted value.
+
+See the comments and examples in the skeleton.
+
+## Templates
+
+While I'm still not always clear when the right time to call concretize is in the templates, concretize values that are facted, preferably as late as possible. This will hopefully be in the templates.
