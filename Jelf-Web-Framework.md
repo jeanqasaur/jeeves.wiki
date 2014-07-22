@@ -48,6 +48,8 @@ from jeevesdb.JeevesModel import JeevesModel as Model
 ``` 
 so you never accidentally use the old Django Model class.
 
+Set all ForeignKeys to allow null values; it's unclear why this is needed. Also, because of the way Jelf stores records, models with policies (or models created by policies) may not enforce unique attributes.
+
 ### Composition
 
 When objects compose others, there can be two ways to implement policies: putting the policy on the container object, or the contained object. These two possible implementations might seem to have the same executions at some times. The decision on which to choose should be selected based on what the sense of the policies are:
@@ -61,7 +63,8 @@ When objects compose others, there can be two ways to implement policies: puttin
 While this does not cover all object systems, it should be a guide as to how to think about implementing policies.
 ## Jelf Application Code and Views
 
-Application code goes in `jelf/views.py`.
+Application code goes in `jelf/views.py`. When adding a new object to the database, use ```create``` instead of ```save```.
+> When Django saves a model that has not been saved previously, after it saves the model it [updates the model with the newly created values, such as the id](https://docs.djangoproject.com/en/dev/ref/models/instances/#auto-incrementing-primary-keys). The Jelf save method does not do that. However, the ```Model.objects.create``` _does_ return an object with these new attributes. These new attributes are crucial if you'd like to later use the object in a foreign relationship.
 
 Remember to wrap your view in the request_wrapper, and to have your view return a tuple<template, templateData>. The request_wrapper figures out which values to display based on your policies. It seems that eventually, this will be built into the codeset, and request_wrapper will not be needed.
 
