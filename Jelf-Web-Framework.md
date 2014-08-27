@@ -74,4 +74,10 @@ See the comments and examples in the skeleton.
 
 ## Templates
 
-While I'm still not always clear when the right time to call concretize is in the templates, concretize values that are facted, preferably as late as possible. This will hopefully be in the templates.
+To view faceted values, you will need to concretize values with respect to the viewing context. We define a concretize function as follows with respect to the current viewer ```profile```:
+```python
+concretizeState = JeevesLib.jeevesState.policyenv.getNewSolverState(profile)
+def concretize(val):
+    return concretizeState.concretizeExp(val, JeevesLib.jeevesState.pathenv.getEnv())
+```
+We pass this function to the templates so we can call ```concretize(val)``` for producing the concrete version of a value ```val```.
