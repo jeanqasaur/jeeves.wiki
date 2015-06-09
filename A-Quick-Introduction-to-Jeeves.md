@@ -47,6 +47,7 @@ The policy says that if the output channel is equal to ```2```, then the label `
 ## Contexts that Depend on Sensitive Values
 
 Contexts may also depend on sensitive values. Consider what happens in the following code:
+
     x = JeevesLib.mkLabel()
     JeevesLib.restrict(x, lambda ctxt : ctxt == 42)
     value = JeevesLib.mkSensitive(x, 42, 20)
